@@ -1,9 +1,11 @@
 # Differents resources disponible with DynamicResource
-| Name                       | Type          | Default       |
-| -------------------------- | ------------- | ------------- |
-| Ga_HasData                 | bool          | false         |
-| Ga_LastDateSession         | string        | string.Empty  |
-| Ga_LastPlaytimeSession     | string        | string.Empty  |
+| Name                       | Type          | Default       | Description                |
+| -------------------------- | ------------- | ------------- | -------------------------- |
+| Ga_HasData                 | bool          | false         | if have session data       |
+| Ga_HasDataLog              | bool          | false         | if have log session data   |
+| Ga_LastDateSession         | string        | string.Empty  | date last game session     |
+| Ga_LastDateTimeSession     | string        | string.Empty  | datetime last game session |
+| Ga_LastPlaytimeSession     | string        | string.Empty  | playtime last game session |
 
 
 # Code integration example with options "Custom theme integration"
