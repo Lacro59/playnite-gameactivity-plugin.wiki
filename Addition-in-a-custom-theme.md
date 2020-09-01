@@ -16,13 +16,13 @@
 
 ## Show graphic with time session
 ```
-<StackPanel Name="PART_GameActivity_Graphic" with="optional" height="optional"></StackPanel>
+<StackPanel Name="PART_GameActivity_Graphic" with="optional" height="optional" />
 ```
 ![](https://i.imgur.com/SwSq3jV.png)
 
 ## Show graphic with last log session
 ```
-<StackPanel Name="PART_GameActivity_GraphicLog" with="optional" height="optional"></StackPanel>
+<StackPanel Name="PART_GameActivity_GraphicLog" with="optional" height="optional" />
 ```
 ![](https://i.imgur.com/d5qRbP1.png)
 
