@@ -14,7 +14,7 @@
 ```
 <StackPanel Tag="{DynamicResource Ga_HasData}">
     <StackPanel.Style>
-        <Style TargetType="{x:Type Label}" BasedOn="{StaticResource BaseStyle}">
+        <Style>
             <Setter Property="Visibility" Value="Visible" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="False">
@@ -30,7 +30,7 @@
 ```
 <StackPanel Tag="{DynamicResource Ga_HasData}">
     <StackPanel.Style>
-        <Style TargetType="{x:Type Label}" BasedOn="{StaticResource BaseStyle}">
+        <Style>
             <Setter Property="Visibility" Value="Visible" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="{x:Null}">
@@ -46,7 +46,7 @@
 ```
 <StackPanel Tag="{DynamicResource Ga_HasData}">
     <StackPanel.Style>
-        <Style TargetType="{x:Type Label}" BasedOn="{StaticResource BaseStyle}">
+        <Style>
             <Setter Property="Visibility" Value="Visible" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="{x:Null}">
