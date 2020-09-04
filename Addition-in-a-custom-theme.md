@@ -12,8 +12,53 @@
 
 ## Show a element if there is data
 ```
-<Label Content="visible when has data" Tag="{DynamicResource Ga_HasData}" 
-       Visibility="{Binding RelativeSource={RelativeSource Self}, Path=Tag, Converter={StaticResource BooleanToVisibilityConverter}}" />
+<StackPanel Tag="{DynamicResource Ga_HasData}">
+    <StackPanel.Style>
+        <Style TargetType="{x:Type Label}" BasedOn="{StaticResource BaseStyle}">
+            <Setter Property="Visibility" Value="Visible" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="False">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </StackPanel.Style>
+</StackPanel>
+```
+
+## Show a element if the plugin is actived
+```
+<StackPanel Tag="{DynamicResource Ga_HasData}">
+    <StackPanel.Style>
+        <Style TargetType="{x:Type Label}" BasedOn="{StaticResource BaseStyle}">
+            <Setter Property="Visibility" Value="Visible" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="{x:Null}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </StackPanel.Style>
+</StackPanel>
+```
+
+## Show a element if there is data and the plugin is actived
+```
+<StackPanel Tag="{DynamicResource Ga_HasData}">
+    <StackPanel.Style>
+        <Style TargetType="{x:Type Label}" BasedOn="{StaticResource BaseStyle}">
+            <Setter Property="Visibility" Value="Visible" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="{x:Null}">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="False">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </StackPanel.Style>
+</StackPanel>
 ```
 
 ## Show graphic with time session
