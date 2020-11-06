@@ -67,6 +67,7 @@
     <here your custom code or a element predefined with extension>
 </StackPanel>
 ```
+
 ## Show a button that open plugin view
 ```
 <StackPanel Name="PART_GaButtonWithJustIcon" With="optional" Height="optional" />
