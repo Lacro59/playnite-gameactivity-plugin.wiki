@@ -67,6 +67,21 @@
     <here your custom code or a element predefined with extension>
 </StackPanel>
 ```
+## Show a button that open plugin view
+```
+<StackPanel Name="PART_GaButtonWithJustIcon" With="optional" Height="optional" />
+```
+![](https://i.imgur.com/oO4A1pO.png)
+
+```
+<StackPanel Name="PART_GaButtonWithTitle" With="optional" Height="optional" />
+```
+![](https://i.imgur.com/U8dK6LF.png)
+
+```
+<StackPanel Name="PART_GaButtonWithTitleAndDetails" With="optional" Height="optional" />
+```
+![](https://i.imgur.com/dXpHZh1.png)
 
 ## Create a custom button what open plugin view
 ```
