@@ -68,19 +68,19 @@
 </StackPanel>
 ```
 
+## Create a custom button what open plugin view
+```
+<Button Name="PART_GaCustomButton">your custom template here</Button>
+```
+
 ## Show graphic with time session
 ```
 <StackPanel Name="PART_GameActivity_Graphic" With="optional" Height="optional" />
 ```
-![](https://i.imgur.com/SwSq3jV.png)
+![](https://i.imgur.com/3NjknT1.png)
 
 ## Show graphic with last log session
 ```
 <StackPanel Name="PART_GameActivity_GraphicLog" With="optional" Height="optional" />
 ```
-![](https://i.imgur.com/d5qRbP1.png)
-
-## Create a custom button what open plugin view
-```
-<Button Name="PART_GaCustomButton">your custom template here</Button>
-```
+![](https://i.imgur.com/LuFz7Lv.png)
