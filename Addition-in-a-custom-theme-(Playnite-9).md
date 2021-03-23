@@ -48,20 +48,20 @@ If the item is not enabled in the plugin settings, it is collapsed.
 
 ### Button (supporting the different options in the plugin settings)
 ```
-<ContentControl x:Name="GameActivity_GameActivityButton" FontSize="optional" />
+<ContentControl x:Name="GameActivity_PluginButton" />
 ```
 ![](https://i.imgur.com/oO4A1pO.png) ![](https://i.imgur.com/ndO7M2u.png)
 
 ### Chart with times session (supporting the different options in the plugin settings)
 ```
-<ContentControl x:Name="GameActivity_GameActivityChartTime" />
+<ContentControl x:Name="GameActivity_PluginChartTime" />
 ```
 Height is managed in plugin settings but you can defined a `MinHeight` and `MaxHeight`.
 ![](https://i.imgur.com/3NjknT1.png)
 
 ### Chart with times session (supporting the different options in the plugin settings)
 ```
-<ContentControl x:Name="GameActivity_GameActivityChartLog" />
+<ContentControl x:Name="GameActivity_PluginChartLog" />
 ```
 Height is managed in plugin settings but you can defined a `MinHeight` and `MaxHeight`.
 ![](https://i.imgur.com/rTFQjax.png)
