@@ -6,11 +6,12 @@ The _SourceName_ for the plugin is **GameActivity**
 
 ### Plugin settings
 
-| CustomOption                   | Type                   | Default       | Description                                                 |
-| ------------------------------ | ---------------------- | ------------- | ----------------------------------------------------------- |
-| EnableIntegrationButton        | bool                   | false         | Parameters to display or not the plugin button.             | 
-| EnableIntegrationChartTime     | bool                   | false         | Settings to display or not the chart with times session.    | 
-| EnableIntegrationChartLog      | bool                   | false         | Settings to display or not the char with logs session.      | 
+| CustomOption                   | Type                   | Default       | Description                                                   |
+| ------------------------------ | ---------------------- | ------------- | ------------------------------------------------------------- |
+| EnableIntegrationButton        | bool                   | false         | Parameters to display or not the plugin button.               | 
+| EnableIntegrationButtonDetails | bool                   | false         | Parameters to display or not more infos in the plugin button. | 
+| EnableIntegrationChartTime     | bool                   | false         | Settings to display or not the chart with times session.      | 
+| EnableIntegrationChartLog      | bool                   | false         | Settings to display or not the char with logs session.        | 
 
 ### Plugin data for game selected
 
