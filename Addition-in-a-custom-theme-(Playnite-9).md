@@ -22,6 +22,7 @@ The _SourceName_ for the plugin is **GameActivity**
 | LastDateSession                | string                 | string.Empty  | The date of the last game session.                          |
 | LastDateTimeSession            | string                 | string.Empty  | The date & time of the last game session.                   |
 | LastPlaytimeSession            | string                 | string.Empty  | The playtime of the last game session.                      |
+| AvgFpsAllSession               | int                    | 0             | Average FPS of all game session.                            |
 
 # Integration of plugin elements with [ContentControl](https://playnite.link/docs/playnite9/tutorials/extensions/customUiIntegration.html#theme-integration)
 
