@@ -1,5 +1,43 @@
-On the extension view, it's possible to show the detail of a selected game session.
+# View details of a selected game session
 
-You have to click on the game time session where you want to view the details.
-![](https://i.imgur.com/bgd9GFw.png)
-![](https://i.imgur.com/tJnS0RN.png)
+In the GameActivity extension view, you can open metrics for one recorded play session (playtime, averages, and hardware log charts when available).
+
+Quick links:
+
+- [Home](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki)
+- [User guide](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/User-guide)
+- [Troubleshooting](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Troubleshooting)
+
+## Prerequisites
+
+- GameActivity is installed and enabled.
+- At least one play session was recorded for the game you want to inspect.
+- You can open the GameActivity plugin view (top panel, sidebar, or game menu, depending on your settings).
+
+## Steps
+
+1. Open the GameActivity view and select the game.
+2. Locate the session row (date / playtime) you want to inspect.
+3. Click the session time (or the session row that opens details) to show the detail pane.
+4. Review session metrics and, if a hardware provider was active, the log chart for that session.
+
+<!-- SCREENSHOT: images/view-details-session-list.png | Session list — click a playtime row to open details -->
+
+<!-- SCREENSHOT: images/view-details-session-metrics.png | Session details — metrics and charts for the selected session -->
+
+## What you should see
+
+| Area           | Typical content                                        |
+| -------------- | ------------------------------------------------------ |
+| Session list   | Date, duration, source / platform when available       |
+| Detail metrics | Playtime, averages (for example FPS) when recorded     |
+| Log chart      | CPU / GPU / RAM / FPS series if a provider logged data |
+
+If the list is empty, play a short session first, then reopen the view — see [Troubleshooting — Session details](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Troubleshooting#session-details-do-not-open-or-stay-empty).
+
+## Related
+
+- [User guide](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/User-guide)
+- [How to use log with MSI Afterburner](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/How-to-use-log-with-MSI-Afterburner)
+- [How to use log with LibreHardwareMonitor Remote Web Server](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/How-to-use-log-with-LibreHardwareMonitor-Remote-Web-Server)
+- [Troubleshooting](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Troubleshooting)

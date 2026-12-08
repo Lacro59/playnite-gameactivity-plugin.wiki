@@ -1,77 +1,184 @@
-You can see a example with [https://github.com/Lacro59/playnite-defaultextend-theme](https://github.com/Lacro59/playnite-defaultextend-theme).
+# Addition in a custom theme
 
-# Differents resources disponible with _[PluginSettings](https://playnite.link/docs/devel/tutorials/extensions/customUiIntegration.html#plugin-settings)_
+For general instructions on how to integrate plugins into Playnite custom themes, refer to the official documentation:
 
-The _SourceName_ for the plugin is **GameActivity**
+- [Playnite Theme Extension Integration Guide](https://api.playnite.link/docs/tutorials/themes/extensionIntegration.html)
 
-### Plugin settings
+Example theme with GameActivity slots: [playnite-defaultextend-theme](https://github.com/Lacro59/playnite-defaultextend-theme).
 
-| CustomOption                   | Type                   | Default       | Description                                                   |
-| ------------------------------ | ---------------------- | ------------- | ------------------------------------------------------------- |
-| EnableIntegrationButton        | bool                   | false         | Parameters to display or not the plugin button.               | 
-| EnableIntegrationButtonDetails | bool                   | false         | Parameters to display or not more infos in the plugin button. | 
-| EnableIntegrationChartTime     | bool                   | false         | Settings to display or not the chart with times session.      | 
-| EnableIntegrationChartLog      | bool                   | false         | Settings to display or not the char with logs session.        | 
+Quick links:
 
-### Plugin data for game selected
+- [Home](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki)
+- [Theme modders guide](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Theme-modders-guide)
+- [Theme chart keys](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Theme-chart-keys)
+- [Troubleshooting](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Troubleshooting)
 
-| CustomOption                   | Type                   | Default       | Description                                                 |
-| ------------------------------ | ---------------------- | ------------- | ----------------------------------------------------------- |
-| HasData                        | bool                   | false         | Indicates if the game has data.                             | 
-| HasDataLog                     | bool                   | false         | Indicates if the game has logs data.                        | 
-| LastDateSession                | string                 | string.Empty  | The date of the last game session.                          |
-| LastDateTimeSession            | string                 | string.Empty  | The date & time of the last game session.                   |
-| LastPlaytimeSession            | string                 | string.Empty  | The playtime of the last game session.                      |
-| AvgFpsAllSession               | int                    | 0             | Average FPS of all game session.                            |
-| RecentActivity                 | string                 | string.Empty  | Recent activity (ex: "23.3 hours pas 2 weeks")              |
+---
 
-# Integration of plugin elements with [ContentControl](https://playnite.link/docs/devel/tutorials/extensions/customUiIntegration.html#theme-integration)
+## Specific Plugin Resources
 
-## Visibility 
+To integrate **GameActivity** into your theme, you will need the following identifiers:
 
-### Visibility according to the presence of the plugin
+- **Plugin ID**: `afbb1a0d-04a1-4d0c-9afa-c6e42ca855b4` (used with `{PluginStatus}`)
+- **SourceName**: `GameActivity` (used with `{PluginSettings}`)
 
+### Integration sanity checklist
+
+Before troubleshooting deeper, verify these basics:
+
+- `Plugin=GameActivity` is used exactly in bindings.
+- `ContentControl x:Name` matches one of the registered names exactly.
+- The matching `EnableIntegration...` setting is enabled in plugin settings.
+- Test on a game that actually has GameActivity sessions (`HasData`) and, for the log chart, hardware log data (`HasDataLog`).
+
+---
+
+### 1. Plugin Settings
+
+These properties are accessible through:
+
+```text
+{PluginSettings Plugin=GameActivity, Path=SettingName}
 ```
-<StackPanel Visibility="{PluginStatus Plugin=<PluginId>, Status=Installed}">
+
+| Setting Property                 | Type | Default | Description                                              |
+| -------------------------------- | ---- | ------- | -------------------------------------------------------- |
+| `EnableIntegrationButton`        | bool | true    | Displays or hides the plugin button in game details.     |
+| `EnableIntegrationButtonDetails` | bool | false   | Displays or hides extra detail content on the button.    |
+| `EnableIntegrationChartTime`     | bool | true    | Displays or hides the session playtime chart control.    |
+| `EnableIntegrationChartLog`      | bool | true    | Displays or hides the hardware-log chart control.        |
+
+Related sizing flags (also under `{PluginSettings}`) include `ChartTimeHeight`, `ChartLogHeight`, `ChartTimeVisibleEmpty`, and `ChartLogVisibleEmpty`. Prefer setting height in plugin settings; you may still constrain layout with `MinHeight` / `MaxHeight` on the hosting control.
+
+---
+
+### 2. Selected Game Data
+
+These properties correspond to the currently selected game and are exposed through:
+
+```text
+{PluginSettings Plugin=GameActivity, Path=Property}
+```
+
+| Data Property         | Type   | Description                                                      |
+| --------------------- | ------ | ---------------------------------------------------------------- |
+| `HasData`             | bool   | Indicates whether the selected game has session activity data.   |
+| `HasDataLog`          | bool   | Indicates whether the selected game has hardware log samples.    |
+| `LastDateSession`     | string | Date of the last recorded session.                               |
+| `LastDateTimeSession` | string | Date and time of the last recorded session.                      |
+| `LastPlaytimeSession` | string | Formatted playtime of the last recorded session.                 |
+| `AvgFpsAllSession`    | int    | Average FPS across recorded sessions (when logs exist).          |
+| `RecentActivity`      | string | Recent-activity summary (for example hours over the last weeks). |
+
+---
+
+### 3. UI Controls
+
+To display the built-in plugin UI components, insert a `ContentControl` with one of the registration names below. Enable the matching `EnableIntegration...` setting (see [Plugin Settings](#1-plugin-settings)).
+
+| Control            | `ContentControl` `x:Name`      | Setting toggle               |
+| ------------------ | ------------------------------ | ---------------------------- |
+| Action button      | `GameActivity_PluginButton`    | `EnableIntegrationButton`    |
+| Session time chart | `GameActivity_PluginChartTime` | `EnableIntegrationChartTime` |
+| Hardware log chart | `GameActivity_PluginChartLog`  | `EnableIntegrationChartLog`  |
+
+#### Visibility helpers
+
+Show a block only when the plugin is installed:
+
+```xml
+<StackPanel Visibility="{PluginStatus Plugin=afbb1a0d-04a1-4d0c-9afa-c6e42ca855b4, Status=Installed}">
 </StackPanel>
 ```
 
-### Visibility depending the element visibility parameter in plugin settings
+If the matching integration toggle is off, the plugin collapses the control. You can also mirror visibility:
 
-If the item is not enabled in the plugin settings, it is collapsed.
-
-### Visibility according to the visibility of the element
-
-```
-<StackPanel Visibility="{Binding ElementName=<SourceName>_<ElementName>, Path=Visibility}">
+```xml
+<StackPanel Visibility="{Binding ElementName=GameActivity_PluginChartTime, Path=Visibility}">
 </StackPanel>
 ```
 
-## Plugin elements
+#### `PluginButton`
 
-### Button (supporting the different options in the plugin settings)
-```
+Action button that opens GameActivity game data. Optional details via `EnableIntegrationButtonDetails`.
+
+```xml
 <ContentControl x:Name="GameActivity_PluginButton" />
 ```
-![](https://i.imgur.com/oO4A1pO.png) ![](https://i.imgur.com/ndO7M2u.png)
 
-### Chart with times session (supporting the different options in the plugin settings)
-```
+<!-- SCREENSHOT: images/addition-plugin-button.png | PluginButton — default and details variants -->
+
+#### `PluginChartTime`
+
+Playtime / session chart for the selected game.
+
+```xml
 <ContentControl x:Name="GameActivity_PluginChartTime" />
 ```
-Height is managed in plugin settings but you can defined a `MinHeight` and `MaxHeight`.
-![](https://i.imgur.com/3NjknT1.png)
 
-### Chart with times session (supporting the different options in the plugin settings)
-```
+Height is managed in plugin settings (`ChartTimeHeight`); you can still set `MinHeight` / `MaxHeight` in the theme.
+
+To restyle axis labels and separators (especially in fullscreen), see [Theme chart keys](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Theme-chart-keys).
+
+<!-- SCREENSHOT: images/addition-plugin-chart-time.png | PluginChartTime — session playtime chart in game details -->
+
+#### `PluginChartLog`
+
+Hardware / FPS log chart for the selected game (requires a configured provider and logged samples).
+
+```xml
 <ContentControl x:Name="GameActivity_PluginChartLog" />
 ```
-Height is managed in plugin settings but you can defined a `MinHeight` and `MaxHeight`.
-![](https://i.imgur.com/rTFQjax.png)
 
-## Custom elements with plugin data
+Height is managed in plugin settings (`ChartLogHeight`); you can still set `MinHeight` / `MaxHeight` in the theme.
 
-### Button (example)
+Per-metric series colours use optional `GameActivityCpuBrush`, `GameActivityGpuBrush`, … keys — see [Theme chart keys](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Theme-chart-keys).
+
+<!-- SCREENSHOT: images/addition-plugin-chart-log.png | PluginChartLog — hardware metrics chart in game details -->
+
+---
+
+### 4. Custom Integration Examples
+
+#### Custom clickable button
+
+Use the name `PART_CustomGameActivityButton` on any WPF `Button` to open the GameActivity game data window:
+
+```xml
+<Button Name="PART_CustomGameActivityButton">
+    <StackPanel Orientation="Horizontal">
+        <TextBlock Text="Last session: " />
+        <TextBlock Text="{PluginSettings Plugin=GameActivity, Path=LastPlaytimeSession}" />
+    </StackPanel>
+</Button>
 ```
-<Button Name="PART_CustomGameActivityButton">your custom template here</Button>
+
+<!-- SCREENSHOT: images/addition-custom-button.png | Custom PART_CustomGameActivityButton example -->
+
+#### Show content only when the game has activity data
+
+```xml
+<StackPanel>
+    <StackPanel.Style>
+        <Style TargetType="StackPanel">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{PluginSettings Plugin=GameActivity, Path=HasData}" Value="True">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </StackPanel.Style>
+    <ContentControl x:Name="GameActivity_PluginChartTime" />
+</StackPanel>
 ```
+
+---
+
+## Related
+
+- [Theme modders guide](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Theme-modders-guide)
+- [Theme chart keys](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Theme-chart-keys)
+- [Use localization string in a custom theme](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Use-localization-string-in-a-custom-theme)
+- [Use font in a custom theme](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Use-font-in-a-custom-theme)
+- [Troubleshooting](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Troubleshooting)
