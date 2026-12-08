@@ -9,6 +9,8 @@ This page lists common problems and quick fixes for **GameActivity**.
   - [Playnite crashes after installing MSI Afterburner](#playnite-crashes-after-installing-msi-afterburner)
   - [Hardware log chart stays empty](#hardware-log-chart-stays-empty)
   - [LibreHardwareMonitor remote endpoint does not update](#librehardwaremonitor-remote-endpoint-does-not-update)
+  - [HWiNFO logging is enabled but charts stay empty](#hwinfo-logging-is-enabled-but-charts-stay-empty)
+  - [RivaTuner is enabled but FPS never appears](#rivatuner-is-enabled-but-fps-never-appears)
 - [Theme Modders](#theme-modders)
   - [Nothing appears in my custom theme](#nothing-appears-in-my-custom-theme)
   - [Chart labels unreadable in fullscreen](#chart-labels-unreadable-in-fullscreen)
@@ -60,16 +62,20 @@ This page lists common problems and quick fixes for **GameActivity**.
 
 #### Likely causes (Empty hardware log)
 
+- Session logging (and the in-game alarm) are both off, so providers stay inactive.
 - Afterburner graphs are not enabled for the required sensors.
 - Afterburner / RivaTuner are not running during play.
 - LibreHardwareMonitor remote URL / IP is wrong or the web server is stopped.
+- HWiNFO IDs / gadget indexes are missing or HWiNFO is not running.
 - A new session was not played after changing the provider.
 
 #### Fix (Empty hardware log)
 
-1. For Afterburner: verify Graph checkboxes and that RTSS is running — [MSI Afterburner guide](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/How-to-use-log-with-MSI-Afterburner).
-2. For LibreHardwareMonitor: confirm the remote web server and the IP in plugin settings — [LibreHardwareMonitor guide](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/How-to-use-log-with-LibreHardwareMonitor-Remote-Web-Server).
-3. Play a new session after saving settings, then reopen session details.
+1. Confirm the provider overview matches what you enabled — [Hardware monitoring providers](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Hardware-monitoring-providers).
+2. For Afterburner: verify Graph checkboxes and that RTSS is running — [MSI Afterburner guide](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/How-to-use-log-with-MSI-Afterburner).
+3. For LibreHardwareMonitor: confirm the remote web server and the IP in plugin settings — [LibreHardwareMonitor guide](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/How-to-use-log-with-LibreHardwareMonitor-Remote-Web-Server).
+4. For HWiNFO or RTSS-only setups, see the dedicated sections below.
+5. Play a new session after saving settings, then reopen session details.
 
 ### LibreHardwareMonitor remote endpoint does not update
 
@@ -88,6 +94,46 @@ This page lists common problems and quick fixes for **GameActivity**.
 1. Enable the remote web server in LibreHardwareMonitor and note the bound address.
 2. Enter the same host in GameActivity settings ([guide](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/How-to-use-log-with-LibreHardwareMonitor-Remote-Web-Server)).
 3. Test the URL in a browser on the Playnite PC before starting a game.
+
+### HWiNFO logging is enabled but charts stay empty
+
+#### Symptoms (HWiNFO empty)
+
+- HWiNFO shared memory or gadget mode is enabled in GameActivity, but session log charts stay empty.
+- Playnite may warn that HWiNFO is enabled but the application is not running.
+
+#### Likely causes (HWiNFO empty)
+
+- HWiNFO is closed during play, or shared-memory / gadget reporting is disabled in HWiNFO.
+- Shared memory: no sensor IDs filled for FPS / CPU / GPU / RAM (plugin treats HWiNFO as not configured).
+- Gadget mode: all indexes left at `0`.
+- Both HWiNFO modes enabled at once, or IDs / indexes copied from another PC layout.
+
+#### Fix (HWiNFO empty)
+
+1. Keep HWiNFO running for the whole session with the matching export mode enabled.
+2. Enable **only one** HWiNFO mode and fill at least one metric — [How to use log with HWiNFO](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/How-to-use-log-with-HWiNFO).
+3. Save settings, play a new session, then reopen session details.
+
+### RivaTuner is enabled but FPS never appears
+
+#### Symptoms (RivaTuner empty)
+
+- **Use RivaTuner** is enabled, but FPS (and related framerate series) stay empty in the log chart.
+- Other providers (WMI / Performance Counters) may still show CPU / RAM while FPS stays at zero.
+
+#### Likely causes (RivaTuner empty)
+
+- RivaTuner Statistics Server (RTSS) is not running during play.
+- RTSS injection / hooks blocked for the game or for Playnite (see Afterburner crash notes).
+- Only built-in Windows providers are sampling; no FPS source is actually active.
+
+#### Fix (RivaTuner empty)
+
+1. Start RTSS before launching the game (tray icon visible).
+2. Prefer pairing RTSS with Afterburner when you also need GPU sensors — [MSI Afterburner guide](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/How-to-use-log-with-MSI-Afterburner) and [Hardware monitoring providers](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Hardware-monitoring-providers#rivatuner-rtss).
+3. If Playnite itself crashes with RTSS installed, fix that first: [Playnite Known Issues — Crash on startup](https://github.com/JosefNemec/Playnite/wiki/Known-Issues#crash-on-startup).
+4. Play a new session after RTSS is confirmed running.
 
 ## Theme Modders
 
@@ -147,6 +193,7 @@ This page lists common problems and quick fixes for **GameActivity**.
 ## Need more help
 
 - [User guide](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/User-guide)
+- [Hardware monitoring providers](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Hardware-monitoring-providers)
 - [Theme modders guide](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Theme-modders-guide)
 - [Home](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki)
 - [GitHub issues](https://github.com/Lacro59/playnite-gameactivity-plugin/issues)

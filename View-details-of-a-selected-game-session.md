@@ -12,11 +12,16 @@ Quick links:
 
 - GameActivity is installed and enabled.
 - At least one play session was recorded for the game you want to inspect.
-- You can open the GameActivity plugin view (top panel, sidebar, or game menu, depending on your settings).
+- You can open the GameActivity plugin view:
+  - **Sidebar** — enable sidebar integration in plugin settings (`EnableIntegrationButtonSide`, on by default).
+  - **Top panel** — enable the header button (`EnableIntegrationButtonHeader`, off by default).
+  - **Game details / game menu** — when the details button or menu entry is available.
+
+See [User guide — Open the GameActivity view](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/User-guide#open-the-gameactivity-view).
 
 ## Steps
 
-1. Open the GameActivity view and select the game.
+1. Open the GameActivity view (sidebar, top panel, or game menu) and select the game.
 2. Locate the session row (date / playtime) you want to inspect.
 3. Click the session time (or the session row that opens details) to show the detail pane.
 4. Review session metrics and, if a hardware provider was active, the log chart for that session.
@@ -38,6 +43,8 @@ If the list is empty, play a short session first, then reopen the view — see [
 ## Related
 
 - [User guide](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/User-guide)
+- [Hardware monitoring providers](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Hardware-monitoring-providers)
 - [How to use log with MSI Afterburner](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/How-to-use-log-with-MSI-Afterburner)
 - [How to use log with LibreHardwareMonitor Remote Web Server](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/How-to-use-log-with-LibreHardwareMonitor-Remote-Web-Server)
+- [How to use log with HWiNFO](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/How-to-use-log-with-HWiNFO)
 - [Troubleshooting](https://github.com/Lacro59/playnite-gameactivity-plugin/wiki/Troubleshooting)
